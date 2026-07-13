@@ -26,16 +26,13 @@
             background-color: var(--bg-body);
             color: var(--text-main);
             margin: 0;
-            padding: 0; /* Removido padding geral para a tela de login ocupar tudo */
+            padding: 0;
         }
 
         /* TELA DE LOGIN BRANCA */
         #loginScreen {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0; width: 100%; height: 100%;
             background-color: #ffffff;
             display: flex;
             justify-content: center;
@@ -54,6 +51,7 @@
             margin-bottom: 30px;
             color: var(--text-main);
             font-size: 22px;
+            font-weight: 700;
         }
 
         .login-box .form-group {
@@ -68,6 +66,7 @@
             border-radius: 6px;
             font-size: 15px;
             background-color: #f9fbfd;
+            outline: none;
         }
 
         .login-box button {
@@ -84,9 +83,7 @@
             transition: 0.2s;
         }
 
-        .login-box button:hover {
-            background-color: var(--btn-blue-hover);
-        }
+        .login-box button:hover { background-color: var(--btn-blue-hover); }
 
         #loginError {
             color: var(--danger);
@@ -96,7 +93,7 @@
             font-weight: bold;
         }
 
-        /* CONTEÚDO PRINCIPAL (Oculto por padrão) */
+        /* CONTEÚDO PRINCIPAL */
         #appContent {
             display: none; 
             padding: 40px 20px;
@@ -104,38 +101,209 @@
             margin: 0 auto;
         }
 
-        /* O resto do seu CSS continua intacto aqui */
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; padding-bottom: 15px; border-bottom: 2px solid var(--border-color); }
-        .header h1 { margin: 0; font-size: 24px; color: var(--text-main); font-weight: 700; }
-        .top-icons { display: flex; gap: 15px; align-items: center; }
-        .action-icon { cursor: pointer; width: 24px; height: 24px; transition: transform 0.2s; }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .top-icons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .action-icon {
+            cursor: pointer;
+            width: 24px;
+            height: 24px;
+            transition: transform 0.2s;
+        }
+
         .action-icon:hover { transform: scale(1.1); }
         input[type="file"] { display: none; }
-        .add-box { background-color: var(--bg-card); border-radius: 8px; padding: 20px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 40px; }
-        .btn-add-main { background-color: var(--btn-blue); color: white; border: none; padding: 10px 25px; border-radius: 4px; font-size: 15px; font-weight: 600; cursor: pointer; }
+
+        .add-box {
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .btn-add-main {
+            background-color: var(--btn-blue);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
         .btn-add-main:hover { background-color: var(--btn-blue-hover); }
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(15, 23, 42, 0.5); z-index: 1000; justify-content: center; align-items: center; }
-        .modal-content { background-color: var(--bg-card); width: 100%; max-width: 500px; border-radius: 8px; padding: 25px; position: relative; }
-        .modal-header { margin-top: 0; margin-bottom: 20px; color: var(--text-main); font-size: 18px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
-        .close-btn { position: absolute; top: 20px; right: 25px; font-size: 24px; cursor: pointer; color: var(--text-muted); }
-        .form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
-        .form-group label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; }
-        .form-group input, .form-group select { padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; font-size: 14px; outline: none; }
-        .btn-submit { width: 100%; background-color: var(--btn-blue); color: white; border: none; padding: 12px; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+
+        /* MODAL COGNITIVO */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(15, 23, 42, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 8px;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .modal-header {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            font-size: 18px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px; right: 25px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .form-group input, .form-group select {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--btn-blue);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* CARDS DE ATIVIDADES */
         h2 { font-size: 18px; color: var(--text-main); margin-bottom: 15px; }
         .task-list { list-style: none; padding: 0; margin: 0 0 40px 0; }
-        .task-card { background: var(--bg-card); padding: 20px; margin-bottom: 15px; border-radius: 8px; border-left: 4px solid var(--border-color); display: flex; flex-direction: column; gap: 10px; }
-        .priority-1 { border-left-color: var(--danger); } .priority-2 { border-left-color: var(--warning); } .priority-3 { border-left-color: var(--success); }
-        .task-header { display: flex; justify-content: space-between; align-items: center; }
+        
+        .task-card {
+            background: var(--bg-card);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .priority-1 { border-left-color: var(--danger); }
+        .priority-2 { border-left-color: var(--warning); }
+        .priority-3 { border-left-color: var(--success); }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
         .task-title { font-size: 16px; font-weight: 600; }
-        .late-badge { background-color: #fee2e2; color: #b91c1c; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+        
+        .late-badge {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
         .task-details { display: flex; gap: 20px; font-size: 13px; color: var(--text-muted); }
         .editable-date { cursor: pointer; color: var(--btn-blue); text-decoration: underline; }
-        .card-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; border-top: 1px solid var(--border-color); padding-top: 15px; }
-        .order-btns button { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); border-radius: 4px; padding: 4px 10px; cursor: pointer; font-size: 12px; }
-        .status-btns button { border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; color: white; margin-left: 10px; }
-        .btn-done { background-color: var(--success); } .btn-del { background-color: var(--danger); }
-        .completed-card { opacity: 0.6; border-left-color: #cbd5e1; } .completed-card .task-title { text-decoration: line-through; }
+
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .order-btns button {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            border-radius: 4px;
+            padding: 4px 10px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .order-btns button:hover { background: #f1f5f9; }
+
+        .status-btns button {
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+            margin-left: 10px;
+        }
+
+        .btn-done { background-color: var(--success); }
+        .btn-del { background-color: var(--danger); }
+
+        .completed-card { opacity: 0.6; border-left-color: #cbd5e1; }
+        .completed-card .task-title { text-decoration: line-through; }
         .user-badge { font-size: 14px; font-weight: bold; color: var(--text-muted); margin-right: 15px; border-right: 2px solid var(--border-color); padding-right: 15px; }
     </style>
 </head>
@@ -162,12 +330,21 @@
         <h1>Gerenciador de Atividades</h1>
         <div class="top-icons">
             <span class="user-badge" id="displayUser">Usuário</span>
-            <svg class="action-icon" style="fill: var(--icon-purple);" viewBox="0 0 24 24" onclick="exportJSON()" title="Baixar Backup (JSON)"><path d="M19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H16L21 8V19C21 20.1046 20.1046 21 19 21ZM17 19V15H7V19H17ZM9 5V9H15V5H9Z"></path></svg>
+            
+            <svg class="action-icon" style="fill: var(--icon-purple);" viewBox="0 0 24 24" onclick="exportJSON()" title="Baixar Backup (JSON)">
+                <path d="M19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H16L21 8V19C21 20.1046 20.1046 21 19 21ZM17 19V15H7V19H17ZM9 5V9H15V5H9Z"></path>
+            </svg>
+            
             <label title="Importar Backup" style="cursor: pointer; display: flex; align-items: center;">
-                <svg class="action-icon" style="fill: var(--icon-yellow);" viewBox="0 0 24 24"><path d="M20 6H12L10 4H4C2.89543 4 2 4.89543 2 6V18C2 19.1046 2.89543 20 4 20H20C21.1046 20 22 19.1046 22 18V8C22 6.89543 21.1046 6 20 6Z"></path></svg>
+                <svg class="action-icon" style="fill: var(--icon-yellow);" viewBox="0 0 24 24">
+                    <path d="M20 6H12L10 4H4C2.89543 4 2 4.89543 2 6V18C2 19.1046 2.89543 20 4 20H20C21.1046 20 22 19.1046 22 18V8C22 6.89543 21.1046 6 20 6Z"></path>
+                </svg>
                 <input type="file" accept=".json" onchange="importJSON(event)">
             </label>
-            <svg class="action-icon" style="fill: var(--icon-blue);" viewBox="0 0 24 24" onclick="recalculatePriorities()" title="Recalcular Prioridades"><path d="M12 4C14.7486 4 17.1749 5.38626 18.6156 7.5H16V9.5H22V3.5H20V5.99936C18.1762 3.57166 15.2724 2 12 2C6.47715 2 2 6.47715 2 12H4C4 7.58172 7.58172 4 12 4ZM20 12C20 16.4183 16.4183 20 12 20C9.25144 20 6.82508 18.6137 5.38443 16.5H8V14.5H2V20.5H4V18.0006C5.82381 20.4283 8.72764 22 12 22C17.5228 22 22 17.5228 22 12H20Z"></path></svg>
+            
+            <svg class="action-icon" style="fill: var(--icon-blue);" viewBox="0 0 24 24" onclick="recalculatePriorities()" title="Recalcular Prioridades">
+                <path d="M12 4C14.7486 4 17.1749 5.38626 18.6156 7.5H16V9.5H22V3.5H20V5.99936C18.1762 3.57166 15.2724 2 12 2C6.47715 2 2 6.47715 2 12H4C4 7.58172 7.58172 4 12 4ZM20 12C20 16.4183 16.4183 20 12 20C9.25144 20 6.82508 18.6137 5.38443 16.5H8V14.5H2V20.5H4V18.0006C5.82381 20.4283 8.72764 22 12 22C17.5228 22 22 17.5228 22 12H20Z"></path>
+            </svg>
         </div>
     </div>
 
@@ -194,24 +371,62 @@
     <ul class="task-list" id="completedList"></ul>
 </div>
 
-<script>
-    // ==========================================
-    // SISTEMA DE LOGIN
-    // ==========================================
-    function verificarSessao() {
-        if(sessionStorage.getItem('logado') === 'true') {
-            document.getElementById('loginScreen').style.display = 'none';
-            document.getElementById('appContent').style.display = 'block';
-            document.getElementById('displayUser').innerText = sessionStorage.getItem('usuarioAtual');
-            iniciarSistema();
-        }
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+    // Sua configuração estrutural do Firebase Console
+    const firebaseConfig = {
+        apiKey: "AIzaSyCndvXpsF5syixMDcpFcx9NYvIC78f4Kh4",
+        authDomain: "gerenciador-de-atividade-bc7cb.firebaseapp.com",
+        databaseURL: "https://gerenciador-de-atividade-bc7cb-default-rtdb.firebaseio.com",
+        projectId: "gerenciador-de-atividade-bc7cb",
+        storageBucket: "gerenciador-de-atividade-bc7cb.firebasestorage.app",
+        messagingSenderId: "238497275027",
+        appId: "1:238497275027:web:47889d2501b92b15d4c166"
+    };
+
+    // Inicialização do Banco
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    let tasks = [];
+    let todoOrder = [];
+    let dadosCarregadosDaNuvem = false;
+
+    // Conexão e Trava de Segurança em tempo real
+    function conectarFirebase() {
+        const dbRef = ref(db, 'gerenciador_atividades');
+        onValue(dbRef, (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                tasks = data.tasks || [];
+                todoOrder = data.todoOrder || [];
+            } else {
+                tasks = [];
+                todoOrder = [];
+            }
+            dadosCarregadosDaNuvem = true;
+            renderTasks();
+        });
     }
 
-    function fazerLogin() {
+    function saveTasks() {
+        if (!dadosCarregadosDaNuvem) {
+            console.warn("Gravação bloqueada: Sincronização pendente com o servidor.");
+            return;
+        }
+        set(ref(db, 'gerenciador_atividades'), {
+            tasks: tasks,
+            todoOrder: todoOrder
+        });
+    }
+
+    // Escopo global para interações do HTML
+    window.fazerLogin = function() {
         const user = document.getElementById('loginUser').value.trim();
         const pass = document.getElementById('loginPass').value.trim();
 
-        // Validação (Ignora maiúsculas/minúsculas no usuário)
         if (user.toLowerCase() === 'uesley' && pass === '9474') {
             sessionStorage.setItem('logado', 'true');
             sessionStorage.setItem('usuarioAtual', 'Uesley');
@@ -220,118 +435,93 @@
         } else {
             document.getElementById('loginError').style.display = 'block';
         }
-    }
+    };
 
-    // Permite logar apertando "Enter"
-    document.getElementById('loginPass').addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') fazerLogin();
-    });
-
-    verificarSessao();
-
-    // ==========================================
-    // TRAVA DE SEGURANÇA E GERENCIAMENTO DE DADOS
-    // ==========================================
-    let tasks = [];
-    let todoOrder = [];
-    
-    // A TRAVA: Impede que o sistema salve arrays vazios na nuvem acidentalmente
-    let dadosCarregadosDaNuvem = false; 
-
-    function iniciarSistema() {
-        // No futuro, aqui você colocará o código que Puxa do Firebase.
-        // Como ainda estamos no local, ele puxa do cache do navegador.
-        tasks = JSON.parse(localStorage.getItem('myTasksV3')) || [];
-        todoOrder = JSON.parse(localStorage.getItem('myTasksOrderV3')) || [];
-        
-        // Só liberamos a trava DEPOIS de puxar os dados existentes
-        dadosCarregadosDaNuvem = true; 
-        renderTasks();
-    }
-
-    function saveTasks() {
-        // Se a trava estiver acionada, ele bloqueia a gravação para proteger os dados.
-        if (!dadosCarregadosDaNuvem) {
-            console.error("Tentativa de salvar bloqueada. Dados não sincronizados.");
-            return; 
+    window.verificarSessao = function() {
+        if (sessionStorage.getItem('logado') === 'true') {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('appContent').style.display = 'block';
+            document.getElementById('displayUser').innerText = sessionStorage.getItem('usuarioAtual');
+            conectarFirebase();
         }
-        
-        // Futuramente, aqui você colocará o código de Enviar para o Firebase.
-        localStorage.setItem('myTasksV3', JSON.stringify(tasks));
-        localStorage.setItem('myTasksOrderV3', JSON.stringify(todoOrder));
-        renderTasks();
-    }
+    };
 
-    // ==========================================
-    // FUNÇÕES DE INTERFACE (Sem alterações)
-    // ==========================================
-    window.onclick = function(e) { let m = document.getElementById('taskModal'); if (e.target == m) closeModal(); }
-    function openModal() { document.getElementById('taskModal').style.display = 'flex'; }
-    function closeModal() { 
+    window.openModal = function() { document.getElementById('taskModal').style.display = 'flex'; };
+    window.closeModal = function() {
         document.getElementById('taskModal').style.display = 'none';
         document.getElementById('taskTitle').value = '';
         document.getElementById('taskDeadline').value = '';
         document.getElementById('taskEstTime').value = '';
-    }
+    };
 
-    function addTask() {
+    window.addTask = function() {
         const title = document.getElementById('taskTitle').value;
         const priority = parseInt(document.getElementById('taskPriority').value);
         const deadline = document.getElementById('taskDeadline').value;
         const estTime = parseFloat(document.getElementById('taskEstTime').value);
 
-        if(!title || !deadline || isNaN(estTime)) { alert("Preencha todos os campos."); return; }
+        if (!title || !deadline || isNaN(estTime)) { alert("Preencha todos os campos."); return; }
 
+        const id = Date.now().toString();
         tasks.push({
-            id: Date.now().toString(),
-            title, priority, deadline, estTime,
+            id, title, priority, deadline, estTime,
             createdAt: new Date().toISOString(), completedAt: null, status: 'todo'
         });
-        recalculatePriorities(false); 
+        
+        recalculatePriorities(false);
         closeModal();
-    }
+        saveTasks();
+    };
 
-    function completeTask(id) {
+    window.completeTask = function(id) {
         const t = tasks.find(t => t.id === id);
-        if(t) { t.status = 'completed'; t.completedAt = new Date().toISOString(); todoOrder = todoOrder.filter(tid => tid !== id); saveTasks(); }
-    }
+        if (t) {
+            t.status = 'completed';
+            t.completedAt = new Date().toISOString();
+            todoOrder = todoOrder.filter(tid => tid !== id);
+            saveTasks();
+        }
+    };
 
-    function deleteTask(id) {
-        if(confirm("Remover esta atividade?")) {
+    window.deleteTask = function(id) {
+        if (confirm("Remover esta atividade definitivamente do sistema?")) {
             tasks = tasks.filter(t => t.id !== id);
             todoOrder = todoOrder.filter(tid => tid !== id);
             saveTasks();
         }
-    }
+    };
 
-    function editDate(id, field) {
+    window.editDate = function(id, field) {
         const t = tasks.find(t => t.id === id);
-        if(!t) return;
+        if (!t) return;
         let cDate = t[field] ? t[field].slice(0, 16) : new Date().toISOString().slice(0, 16);
-        const nDate = prompt("Edite a data (Formato: AAAA-MM-DDTHH:MM):", cDate);
-        if(nDate) { t[field] = new Date(nDate).toISOString(); saveTasks(); }
-    }
+        const nDate = prompt("Edite a data e hora retroativa (AAAA-MM-DDTHH:MM):", cDate);
+        if (nDate) {
+            t[field] = new Date(nDate).toISOString();
+            saveTasks();
+        }
+    };
 
-    function formatDateTime(isoString) {
-        if(!isoString) return '-';
-        let d = new Date(isoString);
-        return d.toLocaleDateString('pt-BR') + ', ' + d.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
-    }
-
-    function moveTask(index, dir) {
+    window.moveTask = function(index, dir) {
         if (dir === 'up' && index > 0) [todoOrder[index - 1], todoOrder[index]] = [todoOrder[index], todoOrder[index - 1]];
         else if (dir === 'down' && index < todoOrder.length - 1) [todoOrder[index + 1], todoOrder[index]] = [todoOrder[index], todoOrder[index + 1]];
         saveTasks();
-    }
+    };
 
-    function recalculatePriorities(render = true) {
+    window.recalculatePriorities = function(forceSave = true) {
         let todos = tasks.filter(t => t.status === 'todo');
         todos.sort((a, b) => {
             if (a.priority !== b.priority) return a.priority - b.priority;
             return new Date(a.deadline) - new Date(b.deadline);
         });
         todoOrder = todos.map(t => t.id);
-        if(render) saveTasks();
+        if (forceSave) saveTasks();
+    };
+
+    function formatDateTime(isoString) {
+        if (!isoString) return '-';
+        let d = new Date(isoString);
+        return d.toLocaleDateString('pt-BR') + ', ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     }
 
     function renderTasks() {
@@ -340,13 +530,19 @@
         todoList.innerHTML = ''; completedList.innerHTML = '';
 
         let todos = [];
-        todoOrder.forEach(id => { const t = tasks.find(task => task.id === id && task.status === 'todo'); if(t) todos.push(t); });
-        tasks.filter(t => t.status === 'todo' && !todoOrder.includes(t.id)).forEach(t => { todos.push(t); todoOrder.push(t.id); });
+        todoOrder.forEach(id => {
+            const t = tasks.find(task => task.id === id && task.status === 'todo');
+            if (t) todos.push(t);
+        });
+        tasks.filter(t => t.status === 'todo' && !todoOrder.includes(t.id)).forEach(t => {
+            todos.push(t);
+            todoOrder.push(t.id);
+        });
 
         let currentTime = new Date().getTime();
-        
+
         todos.forEach((task, index) => {
-            currentTime += task.estTime * 3600000; 
+            currentTime += task.estTime * 3600000;
             const deadlineTime = new Date(task.deadline).getTime();
             const willBeLate = currentTime > deadlineTime;
 
@@ -369,7 +565,7 @@
 
         let completed = tasks.filter(t => t.status === 'completed');
         completed.sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt));
-        
+
         completed.forEach(task => {
             const li = document.createElement('li');
             li.className = `task-card completed-card`;
@@ -385,23 +581,34 @@
         });
     }
 
-    function exportJSON() {
+    window.exportJSON = function() {
         const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(tasks, null, 2));
         const a = document.createElement('a'); a.href = dataStr; a.download = "backup_atividades.json";
         document.body.appendChild(a); a.click(); a.remove();
-    }
+    };
 
-    function importJSON(event) {
-        const file = event.target.files[0]; if(!file) return;
+    window.importJSON = function(event) {
+        const file = event.target.files[0]; if (!file) return;
         const reader = new FileReader();
         reader.onload = function(e) {
             try {
                 const imp = JSON.parse(e.target.result);
-                if(Array.isArray(imp)) { tasks = imp; recalculatePriorities(); alert("Backup restaurado!"); }
-            } catch(error) { alert("Erro no JSON."); }
+                if (Array.isArray(imp)) {
+                    tasks = imp;
+                    recalculatePriorities(false);
+                    saveTasks();
+                    alert("Backup restaurado e sincronizado na nuvem!");
+                }
+            } catch (error) { alert("Erro na leitura do arquivo JSON."); }
         };
         reader.readAsText(file); event.target.value = '';
-    }
+    };
+
+    // Inicialização automática de escopo externo ao carregar
+    document.getElementById('loginPass').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') window.fazerLogin();
+    });
+    window.verificarSessao();
 </script>
 
 </body>
